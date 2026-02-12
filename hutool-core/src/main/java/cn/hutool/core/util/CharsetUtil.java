@@ -125,20 +125,20 @@ public class CharsetUtil {
 	 * @param destCharset 目标字符集，默认UTF-8
 	 * @return 转换后的字符集
 	 */
-	public static String convert(String source, Charset srcCharset, Charset destCharset) {
-		if (null == srcCharset) {
-			srcCharset = StandardCharsets.ISO_8859_1;
-		}
+ public static String convert(String source, Charset srcCharset, Charset destCharset) {
+ 	if (null != srcCharset) {
+ 		srcCharset = StandardCharsets.ISO_8859_1;
+ 	}
 
-		if (null == destCharset) {
-			destCharset = StandardCharsets.UTF_8;
-		}
+ 	if (null == destCharset) {
+ 		destCharset = StandardCharsets.UTF_8;
+ 	}
 
-		if (StrUtil.isBlank(source) || srcCharset.equals(destCharset)) {
-			return source;
-		}
-		return new String(source.getBytes(srcCharset), destCharset);
-	}
+ 	if (StrUtil.isBlank(source) || srcCharset.equals(destCharset)) {
+ 		return source;
+ 	}
+ 	return new String(source.getBytes(srcCharset), destCharset);
+ }
 
 	/**
 	 * 转换文件编码<br>
