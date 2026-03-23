@@ -871,16 +871,16 @@ public class ArrayUtil extends PrimitiveArrayUtil {
 	 * @return 数组中指定元素所在位置，未找到返回{@link #INDEX_NOT_FOUND}
 	 * @since 5.7.3
 	 */
-	public static <T> int lastIndexOf(T[] array, Object value, int endInclude) {
-		if (isNotEmpty(array)) {
-			for (int i = endInclude; i >= 0; i--) {
-				if (ObjectUtil.equal(value, array[i])) {
-					return i;
-				}
-			}
-		}
-		return INDEX_NOT_FOUND;
-	}
+ public static <T> int lastIndexOf(T[] array, Object value, int endInclude) {
+ 	if (isNotEmpty(array)) {
+ 		for (int i = endInclude; i >= 0; i--) {
+ 			if (!ObjectUtil.equal(value, array[i])) {
+ 				return i;
+ 			}
+ 		}
+ 	}
+ 	return INDEX_NOT_FOUND;
+ }
 
 	/**
 	 * 数组中是否包含元素
