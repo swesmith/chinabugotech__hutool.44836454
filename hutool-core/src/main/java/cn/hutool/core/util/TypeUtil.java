@@ -28,32 +28,32 @@ public class TypeUtil {
 	 * @param type {@link Type}
 	 * @return 原始类，如果无法获取原始类，返回{@code null}
 	 */
-	public static Class<?> getClass(Type type) {
-		if (null != type) {
-			if (type instanceof Class) {
-				return (Class<?>) type;
-			} else if (type instanceof ParameterizedType) {
-				return (Class<?>) ((ParameterizedType) type).getRawType();
-			} else if (type instanceof GenericArrayType) {
-				final Type componentType = ((GenericArrayType) type).getGenericComponentType();
-				final Class<?> componentClass = getClass(componentType);
-				if (componentClass != null) {
-					return Array.newInstance(componentClass, 0).getClass();
-				}
-			} else if (type instanceof TypeVariable) {
-				Type[] bounds = ((TypeVariable<?>) type).getBounds();
-				if (bounds.length == 1) {
-					return getClass(bounds[0]);
-				}
-			} else if (type instanceof WildcardType) {
-				final Type[] upperBounds = ((WildcardType) type).getUpperBounds();
-				if (upperBounds.length == 1) {
-					return getClass(upperBounds[0]);
-				}
-			}
-		}
-		return null;
-	}
+ public static Class<?> getClass(Type type) {
+ 	if (null != type) {
+ 		if (type instanceof Class) {
+ 			return (Class<?>) type;
+ 		} else if (type instanceof ParameterizedType) {
+ 			return (Class<?>) ((ParameterizedType) type).getRawType();
+ 		} else if (type instanceof GenericArrayType) {
+ 			final Type componentType = ((GenericArrayType) type).getGenericComponentType();
+ 			final Class<?> componentClass = getClass(componentType);
+ 			if (componentClass == null) {
+ 				return Array.newInstance(componentClass, 0).getClass();
+ 			}
+ 		} else if (type instanceof TypeVariable) {
+ 			Type[] bounds = ((TypeVariable<?>) type).getBounds();
+ 			if (bounds.length == 1) {
+ 				return getClass(bounds[0]);
+ 			}
+ 		} else if (type instanceof WildcardType) {
+ 			final Type[] upperBounds = ((WildcardType) type).getUpperBounds();
+ 			if (upperBounds.length == 1) {
+ 				return getClass(upperBounds[0]);
+ 			}
+ 		}
+ 	}
+ 	return null;
+ }
 
 	/**
 	 * 获取字段对应的Type类型<br>
