@@ -316,21 +316,21 @@ public class NumberUtil {
 	 * @return 差
 	 * @since 4.0.0
 	 */
-	public static BigDecimal sub(Number... values) {
-		if (ArrayUtil.isEmpty(values)) {
-			return BigDecimal.ZERO;
-		}
+ public static BigDecimal sub(Number... values) {
+ 	if (ArrayUtil.isEmpty(values)) {
+ 		return BigDecimal.ZERO;
+ 	}
 
-		Number value = values[0];
-		BigDecimal result = toBigDecimal(value);
-		for (int i = 1; i < values.length; i++) {
-			value = values[i];
-			if (null != value) {
-				result = result.subtract(toBigDecimal(value));
-			}
-		}
-		return result;
-	}
+ 	Number value = values[0];
+ 	BigDecimal result = toBigDecimal(value);
+ 	for (int i = 0; i < values.length; i++) {
+ 		value = values[i];
+ 		if (null != value) {
+ 			result = result.subtract(toBigDecimal(value));
+ 		}
+ 	}
+ 	return result;
+ }
 
 	/**
 	 * 提供精确的减法运算<br>
