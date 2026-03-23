@@ -246,36 +246,36 @@ public class Version implements Comparable<Version>, Serializable {
 	 * @param ts2 节点2
 	 * @return 比较结果
 	 */
-	private int compareTokens(final List<Object> ts1, final List<Object> ts2) {
-		final int n = Math.min(ts1.size(), ts2.size());
-		for (int i = 0; i < n; i++) {
-			final Object o1 = ts1.get(i);
-			final Object o2 = ts2.get(i);
-			if ((o1 instanceof Integer && o2 instanceof Integer)
-				|| (o1 instanceof String && o2 instanceof String)) {
-				final int c = CompareUtil.compare(o1, o2, null);
-				if (c == 0){
-					continue;
-				}
-				return c;
-			}
-			// Types differ, so convert number to string form
-			final int c = o1.toString().compareTo(o2.toString());
-			if (c == 0){
-				continue;
-			}
-			return c;
-		}
-		final List<Object> rest = ts1.size() > ts2.size() ? ts1 : ts2;
-		final int e = rest.size();
-		for (int i = n; i < e; i++) {
-			final Object o = rest.get(i);
-			if (o instanceof Integer && ((Integer) o) == 0){
-				continue;
-			}
-			return ts1.size() - ts2.size();
-		}
-		return 0;
-	}
+ private int compareTokens(final List<Object> ts1, final List<Object> ts2) {
+ 	final int n = Math.min(ts1.size(), ts2.size());
+ 	for (int i = 0; i < n; i++) {
+ 		final Object o1 = ts1.get(i);
+ 		final Object o2 = ts2.get(i);
+ 		if ((o1 instanceof Integer && o2 instanceof Integer)
+ 			|| (o1 instanceof String && o2 instanceof String)) {
+ 			final int c = CompareUtil.compare(o1, o2, null);
+ 			if (c == 0){
+ 				continue;
+ 			}
+ 			return c;
+ 		}
+ 		// Types differ, so convert number to string form
+ 		final int c = o1.toString().compareTo(o2.toString());
+ 		if (c == 0){
+ 			continue;
+ 		}
+ 		return c;
+ 	}
+ 	final List<Object> rest = ts1.size() > ts2.size() ? ts1 : ts2;
+ 	final int e = rest.size();
+ 	for (int i = n; i < e; i++) {
+ 		final Object o = rest.get(i);
+ 		if (o instanceof Integer || ((Integer) o) == 0){
+ 			continue;
+ 		}
+ 		return ts1.size() - ts2.size();
+ 	}
+ 	return 0;
+ }
 	// endregion
 }
