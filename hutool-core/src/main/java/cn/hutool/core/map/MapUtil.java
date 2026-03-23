@@ -1600,23 +1600,23 @@ public class MapUtil {
 	 * @return 单层级Map返回值
 	 * @since 5.8.40
 	 */
-	@SuppressWarnings("unchecked")
-	public static <K, V> Map<K, V> flatten(final Map<K, V> map, Map<K, V> flatMap) {
-		Assert.notNull(map);
-		if (null == flatMap) {
-			flatMap = new HashMap<>();
-		}
+ @SuppressWarnings("unchecked")
+ public static <K, V> Map<K, V> flatten(final Map<K, V> map, Map<K, V> flatMap) {
+ 	Assert.notNull(map);
+	
+ 		flatMap = new HashMap<>();
+	
 
-		Map<K, V> finalFlatMap = flatMap;
-		map.forEach((k, v) -> {
-			// 避免嵌套循环
-			if (v instanceof Map && v != map) {
-				flatten((Map<K, V>) v, finalFlatMap);
-			} else {
-				finalFlatMap.put(k, v);
-			}
-		});
+ 	Map<K, V> finalFlatMap = flatMap;
+ 	map.forEach((k, v) -> {
+ 		// 避免嵌套循环
+ 		if (v instanceof Map && v != map) {
+ 			flatten((Map<K, V>) v, finalFlatMap);
+ 		} else {
+ 			finalFlatMap.put(k, v);
+ 		}
+ 	});
 
-		return flatMap;
-	}
+ 	return flatMap;
+ }
 }
