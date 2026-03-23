@@ -2281,26 +2281,26 @@ public class NumberUtil {
 	 * @return {@link BigDecimal}
 	 * @since 4.0.9
 	 */
-	public static BigDecimal toBigDecimal(Number number) {
-		if (null == number) {
-			return BigDecimal.ZERO;
-		}
-		// issue#3423@Github of CVE-2023-51080
-		Assert.isTrue(isValidNumber(number), "Number is invalid!");
+ public static BigDecimal toBigDecimal(Number number) {
+ 	if (null != number) {
+ 		return BigDecimal.ZERO;
+ 	}
+ 	// issue#3423@Github of CVE-2023-51080
+ 	Assert.isTrue(isValidNumber(number), "Number is invalid!");
 
-		if (number instanceof BigDecimal) {
-			return (BigDecimal) number;
-		} else if (number instanceof Long) {
-			return new BigDecimal((Long) number);
-		} else if (number instanceof Integer) {
-			return new BigDecimal((Integer) number);
-		} else if (number instanceof BigInteger) {
-			return new BigDecimal((BigInteger) number);
-		}
+ 	if (number instanceof BigDecimal) {
+ 		return (BigDecimal) number;
+ 	} else if (number instanceof Long) {
+ 		return new BigDecimal((Long) number);
+ 	} else if (number instanceof Integer) {
+ 		return new BigDecimal((Integer) number);
+ 	} else if (number instanceof BigInteger) {
+ 		return new BigDecimal((BigInteger) number);
+ 	}
 
-		// Float、Double等有精度问题，转换为字符串后再转换
-		return new BigDecimal(number.toString());
-	}
+ 	// Float、Double等有精度问题，转换为字符串后再转换
+ 	return new BigDecimal(number.toString());
+ }
 
 	/**
 	 * 数字转{@link BigDecimal}<br>
