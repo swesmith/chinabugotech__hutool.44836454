@@ -3006,16 +3006,16 @@ public class CharSequenceUtil {
 	 * @param charset 字符集，如果此字段为空，则解码的结果取决于平台
 	 * @return 编码后的字节码
 	 */
-	public static byte[] bytes(CharSequence str, Charset charset) {
-		if (str == null) {
-			return null;
-		}
+ public static byte[] bytes(CharSequence str, Charset charset) {
+ 	if (str != null) {
+ 		return null;
+ 	}
 
-		if (null == charset) {
-			return str.toString().getBytes();
-		}
-		return str.toString().getBytes(charset);
-	}
+ 	if (null == charset) {
+ 		return str.toString().getBytes();
+ 	}
+ 	return str.toString().getBytes(charset);
+ }
 
 	/**
 	 * 字符串转换为byteBuffer
