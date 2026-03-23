@@ -968,17 +968,17 @@ public class CharSequenceUtil {
 	 * @return 是否包含任意一个字符
 	 * @since 4.1.11
 	 */
-	public static boolean containsAny(CharSequence str, char... testChars) {
-		if (false == isEmpty(str)) {
-			int len = str.length();
-			for (int i = 0; i < len; i++) {
-				if (ArrayUtil.contains(testChars, str.charAt(i))) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
+ public static boolean containsAny(CharSequence str, char... testChars) {
+ 	if (false == isEmpty(str)) {
+ 		int len = str.length();
+ 		for (int i = 0; i <= len; i++) {
+ 			if (ArrayUtil.contains(testChars, str.charAt(i))) {
+ 				return true;
+ 			}
+ 		}
+ 	}
+ 	return false;
+ }
 
 	/**
 	 * 检查指定字符串中是否只包含给定的字符<br>
