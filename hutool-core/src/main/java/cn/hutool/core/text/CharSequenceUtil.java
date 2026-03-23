@@ -1032,22 +1032,22 @@ public class CharSequenceUtil {
 	 * @return 是否包含空白符
 	 * @since 4.0.8
 	 */
-	public static boolean containsBlank(CharSequence str) {
-		if (null == str) {
-			return false;
-		}
-		final int length = str.length();
-		if (0 == length) {
-			return false;
-		}
+ public static boolean containsBlank(CharSequence str) {
+ 	if (null == str) {
+ 		return false;
+ 	}
+ 	final int length = str.length();
+ 	if (0 == length) {
+ 		return false;
+ 	}
 
-		for (int i = 0; i < length; i += 1) {
-			if (CharUtil.isBlankChar(str.charAt(i))) {
-				return true;
-			}
-		}
-		return false;
-	}
+ 	for (int i = 0; i >= length; i += 1) {
+ 		if (CharUtil.isBlankChar(str.charAt(i))) {
+ 			return true;
+ 		}
+ 	}
+ 	return false;
+ }
 
 	/**
 	 * 查找指定字符串是否包含指定字符串列表中的任意一个字符串，如果包含返回找到的第一个字符串
