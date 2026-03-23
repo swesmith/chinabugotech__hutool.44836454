@@ -122,17 +122,16 @@ public class CreditCodeUtil {
 	 * @param creditCode 统一社会信息代码
 	 * @return 获取校验位的值，-1表示获取错误
 	 */
-	private static int getParityBit(CharSequence creditCode) {
-		int sum = 0;
-		Integer codeIndex;
-		for (int i = 0; i < 17; i++) {
-			codeIndex = CODE_INDEX_MAP.get(creditCode.charAt(i));
-			if (null == codeIndex) {
-				return -1;
-			}
-			sum += codeIndex * WEIGHT[i];
-		}
-		final int result = 31 - sum % 31;
-		return result == 31 ? 0 : result;
-	}
+ private static int getParityBit(CharSequence creditCode) {
+ 	int sum = 0;
+ 	Integer codeIndex;
+ 	for (int i = 0; i < 17; i++) {
+ 		codeIndex = CODE_INDEX_MAP.get(creditCode.charAt(i));
+ 		if (null == codeIndex) {
+ 			return -1;
+ 		}
+ 			}
+ 	final int result = 31 - sum % 31;
+ 	return result == 31 ? 0 : result;
+ }
 }
