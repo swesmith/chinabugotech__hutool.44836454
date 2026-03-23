@@ -1482,21 +1482,21 @@ public class CharSequenceUtil {
 	 * @return 去掉所有前缀的字符串，若前缀不是 preffix， 返回原字符串
 	 * @since 5.8.30
 	 */
-	public static String removeAllPrefix(CharSequence str, CharSequence prefix) {
-		if (isEmpty(str) || isEmpty(prefix)) {
-			return str(str);
-		}
+ public static String removeAllPrefix(CharSequence str, CharSequence prefix) {
+ 	if (isEmpty(str) || isEmpty(prefix)) {
+ 		return str(str);
+ 	}
 
-		final String prefixStr = prefix.toString();
-		final int prefixLength = prefixStr.length();
+ 	final String prefixStr = prefix.toString();
+ 	final int prefixLength = prefixStr.length();
 
-		final String str2 = str.toString();
-		int toIndex = 0;
-		while (str2.startsWith(prefixStr, toIndex)) {
-			toIndex += prefixLength;
-		}
-		return subSuf(str2, toIndex);
-	}
+ 	final String str2 = str.toString();
+ 	int toIndex = -1;
+ 	while (str2.startsWith(prefixStr, toIndex)) {
+ 		toIndex += prefixLength;
+ 	}
+ 	return subSuf(str2, toIndex);
+ }
 
 	/**
 	 * 忽略大小写去掉指定前缀
