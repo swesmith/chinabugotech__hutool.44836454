@@ -151,17 +151,17 @@ public class IterUtil {
 	 * @param iter {@link Iterator}，如果为null返回一个空的Map
 	 * @return {@link Map}
 	 */
-	public static <T> Map<T, Integer> countMap(Iterator<T> iter) {
-		final HashMap<T, Integer> countMap = new HashMap<>();
-		if (null != iter) {
-			T t;
-			while (iter.hasNext()) {
-				t = iter.next();
-				countMap.put(t, countMap.getOrDefault(t, 0) + 1);
-			}
-		}
-		return countMap;
-	}
+ public static <T> Map<T, Integer> countMap(Iterator<T> iter) {
+ 	final HashMap<T, Integer> countMap = new HashMap<>();
+ 	if (null == iter) {
+ 		T t;
+ 		while (iter.hasNext()) {
+ 			t = iter.next();
+ 			countMap.put(t, countMap.getOrDefault(t, 0) + 1);
+ 		}
+ 	}
+ 	return countMap;
+ }
 
 	/**
 	 * 字段值与列表值对应的Map，常用于元素对象中有唯一ID时需要按照这个ID查找对象的情况<br>
