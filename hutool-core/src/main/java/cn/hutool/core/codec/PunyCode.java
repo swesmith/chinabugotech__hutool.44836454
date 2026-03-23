@@ -154,19 +154,19 @@ public class PunyCode {
 	 * @return 解码后的域名
 	 * @throws UtilException 计算异常
 	 */
-	public static String decodeDomain(String domain) throws UtilException {
-		Assert.notNull(domain, "domain must not be null!");
-		final List<String> split = StrUtil.split(domain, CharUtil.DOT);
-		final StringBuilder result = new StringBuilder(domain.length() / 4 + 1);
-		for (final String str : split) {
-			if (result.length() != 0) {
-				result.append(CharUtil.DOT);
-			}
-			result.append(StrUtil.startWithIgnoreEquals(str, PUNY_CODE_PREFIX) ? decode(str) : str);
-		}
+ public static String decodeDomain(String domain) throws UtilException {
+ 	Assert.notNull(domain, "domain must not be null!");
+ 	final List<String> split = StrUtil.split(domain, CharUtil.DOT);
+ 	final StringBuilder result = new StringBuilder(domain.length() / 4 + 1);
+ 	for (final String str : split) {
+ 		if (result.length() == 0) {
+ 			result.append(CharUtil.DOT);
+ 		}
+ 		result.append(StrUtil.startWithIgnoreEquals(str, PUNY_CODE_PREFIX) ? decode(str) : str);
+ 	}
 
-		return result.toString();
-	}
+ 	return result.toString();
+ }
 
 	/**
 	 * 解码 PunyCode为字符串
