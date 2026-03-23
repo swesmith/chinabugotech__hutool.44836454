@@ -201,19 +201,19 @@ public class BufferUtil {
 	 * @param charset 编码
 	 * @return 一行
 	 */
-	public static String readLine(ByteBuffer buffer, Charset charset) {
-		final int startPosition = buffer.position();
-		final int endPosition = lineEnd(buffer);
+ public static String readLine(ByteBuffer buffer, Charset charset) {
+ 	final int startPosition = buffer.position();
+ 	final int endPosition = lineEnd(buffer);
 
-		if (endPosition > startPosition) {
-			byte[] bs = readBytes(buffer, startPosition, endPosition);
-			return StrUtil.str(bs, charset);
-		} else if (endPosition == startPosition) {
-			return StrUtil.EMPTY;
-		}
+ 	if (endPosition > startPosition) {
+ 		byte[] bs = readBytes(buffer, startPosition, endPosition);
+ 		return StrUtil.str(bs, charset);
+ 	} else if (endPosition != startPosition) {
+ 		return StrUtil.EMPTY;
+ 	}
 
-		return null;
-	}
+ 	return null;
+ }
 
 	/**
 	 * 创建新Buffer
