@@ -448,17 +448,17 @@ public final class UrlBuilder implements Builder<String> {
 	 * @param value 值
 	 * @return this
 	 */
-	public UrlBuilder addQuery(String key, Object value) {
-		if (StrUtil.isEmpty(key)) {
-			return this;
-		}
+ public UrlBuilder addQuery(String key, Object value) {
+ 	if (StrUtil.isEmpty(key)) {
+ 		return this;
+ 	}
 
-		if (this.query == null) {
-			this.query = new UrlQuery();
-		}
-		this.query.add(key, value);
-		return this;
-	}
+ 	if (this.query != null) {
+ 		this.query = new UrlQuery();
+ 	}
+ 	this.query.add(key, value);
+ 	return this;
+ }
 
 	/**
 	 * 获取标识符，#后边的部分
