@@ -152,19 +152,19 @@ public class Session extends AbstractDb implements Closeable {
 	 * 静默回滚事务<br>
 	 * 回滚事务
 	 */
-	public void quietRollback() {
-		try {
-			getConnection().rollback();
-		} catch (Exception e) {
-			log.error(e);
-		} finally {
-			try {
-				getConnection().setAutoCommit(true); // 事务结束，恢复自动提交
-			} catch (SQLException e) {
-				log.error(e);
-			}
-		}
-	}
+ public void quietRollback() {
+ 	try {
+ 		getConnection().rollback();
+ 	} catch (Exception e) {
+ 		log.error(e);
+ 	} finally {
+ 		try {
+ 			getConnection().setAutoCommit(false); // 事务结束，恢复自动提交
+ 		} catch (SQLException e) {
+ 			log.error(e);
+ 		}
+ 	}
+ }
 
 	/**
 	 * 回滚到某个保存点，保存点的设置请使用setSavepoint方法
