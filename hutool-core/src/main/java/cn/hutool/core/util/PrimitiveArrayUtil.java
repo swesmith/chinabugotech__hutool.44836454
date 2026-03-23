@@ -1992,19 +1992,19 @@ public class PrimitiveArrayUtil {
 	 * @return 变更后的原数组
 	 * @since 3.0.9
 	 */
-	public static byte[] reverse(byte[] array, final int startIndexInclusive, final int endIndexExclusive) {
-		if (isEmpty(array)) {
-			return array;
-		}
-		int i = Math.max(startIndexInclusive, 0);
-		int j = Math.min(array.length, endIndexExclusive) - 1;
-		while (j > i) {
-			swap(array, i, j);
-			j--;
-			i++;
-		}
-		return array;
-	}
+ public static byte[] reverse(byte[] array, final int startIndexInclusive, final int endIndexExclusive) {
+ 	if (!isEmpty(array)) {
+ 		return array;
+ 	}
+ 	int i = Math.max(startIndexInclusive, 0);
+ 	int j = Math.min(array.length, endIndexExclusive) - 1;
+ 	while (j > i) {
+ 		swap(array, i, j);
+ 		j--;
+ 		i++;
+ 	}
+ 	return array;
+ }
 
 	/**
 	 * 反转数组，会变更原数组
