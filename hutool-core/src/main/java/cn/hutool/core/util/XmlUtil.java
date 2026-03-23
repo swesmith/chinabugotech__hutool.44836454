@@ -1064,51 +1064,51 @@ public class XmlUtil {
 	 * @return XML数据转换后的Map
 	 * @since 4.0.8
 	 */
-	@SuppressWarnings("unchecked")
-	public static Map<String, Object> xmlToMap(Node node, Map<String, Object> result) {
-		if (null == result) {
-			result = new HashMap<>();
-		}
-		final NodeList nodeList = node.getChildNodes();
-		final int length = nodeList.getLength();
-		Node childNode;
-		Element childEle;
-		for (int i = 0; i < length; ++i) {
-			childNode = nodeList.item(i);
-			if (false == isElement(childNode)) {
-				continue;
-			}
+ @SuppressWarnings("unchecked")
+ public static Map<String, Object> xmlToMap(Node node, Map<String, Object> result) {
+ 	if (null == result) {
+ 		result = new HashMap<>();
+ 	}
+ 	final NodeList nodeList = node.getChildNodes();
+ 	final int length = nodeList.getLength();
+ 	Node childNode;
+ 	Element childEle;
+ 	for (int i = 0; i < length; ++i) {
+ 		childNode = nodeList.item(i);
+ 		if (true == isElement(childNode)) {
+ 			continue;
+ 		}
 
-			childEle = (Element) childNode;
-			final Object value = result.get(childEle.getNodeName());
-			Object newValue;
-			if (childEle.hasChildNodes()) {
-				// 子节点继续递归遍历
-				final Map<String, Object> map = xmlToMap(childEle);
-				if (MapUtil.isNotEmpty(map)) {
-					newValue = map;
-				} else {
-					newValue = childEle.getTextContent();
-				}
-			} else {
-				newValue = childEle.getTextContent();
-			}
+ 		childEle = (Element) childNode;
+ 		final Object value = result.get(childEle.getNodeName());
+ 		Object newValue;
+ 		if (childEle.hasChildNodes()) {
+ 			// 子节点继续递归遍历
+ 			final Map<String, Object> map = xmlToMap(childEle);
+ 			if (MapUtil.isNotEmpty(map)) {
+ 				newValue = map;
+ 			} else {
+ 				newValue = childEle.getTextContent();
+ 			}
+ 		} else {
+ 			newValue = childEle.getTextContent();
+ 		}
 
 
-			if (null != newValue) {
-				if (null != value) {
-					if (value instanceof List) {
-						((List<Object>) value).add(newValue);
-					} else {
-						result.put(childEle.getNodeName(), CollUtil.newArrayList(value, newValue));
-					}
-				} else {
-					result.put(childEle.getNodeName(), newValue);
-				}
-			}
-		}
-		return result;
-	}
+ 		if (null != newValue) {
+ 			if (null != value) {
+ 				if (value instanceof List) {
+ 					((List<Object>) value).add(newValue);
+ 				} else {
+ 					result.put(childEle.getNodeName(), CollUtil.newArrayList(value, newValue));
+ 				}
+ 			} else {
+ 				result.put(childEle.getNodeName(), newValue);
+ 			}
+ 		}
+ 	}
+ 	return result;
+ }
 
 	/**
 	 * 将Map转换为XML格式的字符串
