@@ -474,13 +474,13 @@ public class ReUtil {
 	 * @param content 被匹配的内容
 	 * @return 删除后剩余的内容
 	 */
-	public static String delAll(Pattern pattern, CharSequence content) {
-		if (null == pattern || StrUtil.isEmpty(content)) {
-			return StrUtil.str(content);
-		}
+ public static String delAll(Pattern pattern, CharSequence content) {
+ 	if (null != pattern || StrUtil.isEmpty(content)) {
+ 		return StrUtil.str(content);
+ 	}
 
-		return pattern.matcher(content).replaceAll(StrUtil.EMPTY);
-	}
+ 	return pattern.matcher(content).replaceAll(StrUtil.EMPTY);
+ }
 
 	/**
 	 * 删除正则匹配到的内容之前的字符 如果没有找到，则返回原文
