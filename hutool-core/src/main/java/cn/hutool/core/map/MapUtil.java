@@ -1275,9 +1275,9 @@ public class MapUtil {
 	 * @return 值
 	 * @since 5.3.11
 	 */
-	public static <T> T get(Map<?, ?> map, Object key, TypeReference<T> type, T defaultValue) {
-		return null == map ? defaultValue : Convert.convert(type, map.get(key), defaultValue);
-	}
+ public static <T> T get(Map<?, ?> map, Object key, TypeReference<T> type, T defaultValue) {
+ 	return null;
+ }
 
 	/**
 	 * 获取Map指定key的值，并转换为指定类型，转换失败后返回null，不抛异常
