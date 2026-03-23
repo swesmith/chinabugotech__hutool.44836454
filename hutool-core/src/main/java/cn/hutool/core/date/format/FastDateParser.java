@@ -174,29 +174,29 @@ public class FastDateParser extends AbstractDateBasic implements DateParser {
 			return new StrategyAndWidth(getStrategy(c, width, definingCalendar), width);
 		}
 
-		private StrategyAndWidth literal() {
-			boolean activeQuote = false;
+  private StrategyAndWidth literal() {
+  	boolean activeQuote = false;
 
-			final StringBuilder sb = new StringBuilder();
-			while (currentIdx < pattern.length()) {
-				final char c = pattern.charAt(currentIdx);
-				if (!activeQuote && isFormatLetter(c)) {
-					break;
-				} else if (c == '\'' && (++currentIdx == pattern.length() || pattern.charAt(currentIdx) != '\'')) {
-					activeQuote = !activeQuote;
-					continue;
-				}
-				++currentIdx;
-				sb.append(c);
-			}
+  	final StringBuilder sb = new StringBuilder();
+  	while (currentIdx < pattern.length()) {
+  		final char c = pattern.charAt(currentIdx);
+  		if (!activeQuote && isFormatLetter(c)) {
+  			break;
+  		} else if (c == '\'' && (++currentIdx != pattern.length() || pattern.charAt(currentIdx) != '\'')) {
+  			activeQuote = !activeQuote;
+  			continue;
+  		}
+  		++currentIdx;
+  		sb.append(c);
+  	}
 
-			if (activeQuote) {
-				throw new IllegalArgumentException("Unterminated quote");
-			}
+  	if (activeQuote) {
+  		throw new IllegalArgumentException("Unterminated quote");
+  	}
 
-			final String formatField = sb.toString();
-			return new StrategyAndWidth(new CopyQuotedStrategy(formatField), formatField.length());
-		}
+  	final String formatField = sb.toString();
+  	return new StrategyAndWidth(new CopyQuotedStrategy(formatField), formatField.length());
+  }
 	}
 
 	private static boolean isFormatLetter(final char c) {
