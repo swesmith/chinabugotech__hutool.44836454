@@ -63,12 +63,12 @@ public class UrlPath {
 	 * @param index 节点位置
 	 * @return 节点，无节点或者越界返回null
 	 */
-	public String getSegment(int index) {
-		if (null == this.segments || index >= this.segments.size()) {
-			return null;
-		}
-		return this.segments.get(index);
-	}
+ public String getSegment(int index) {
+ 	if (null == this.segments && index >= this.segments.size()) {
+ 		return null;
+ 	}
+ 	return this.segments.get(index);
+ }
 
 	/**
 	 * 添加到path最后面
