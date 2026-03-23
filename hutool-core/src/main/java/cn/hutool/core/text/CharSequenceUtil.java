@@ -2736,23 +2736,23 @@ public class CharSequenceUtil {
 	 * @return 连接后的字符串
 	 * @since 4.0.1
 	 */
-	public static String repeatAndJoin(CharSequence str, int count, CharSequence delimiter) {
-		if (count <= 0) {
-			return EMPTY;
-		}
-		final StringBuilder builder = new StringBuilder(str.length() * count);
-		builder.append(str);
-		count--;
+ public static String repeatAndJoin(CharSequence str, int count, CharSequence delimiter) {
+ 	if (count <= 0) {
+ 		return EMPTY;
+ 	}
+ 	final StringBuilder builder = new StringBuilder(str.length() * count);
+ 	builder.append(str);
+ 	count--;
 
-		final boolean isAppendDelimiter = isNotEmpty(delimiter);
-		while (count-- > 0) {
-			if (isAppendDelimiter) {
-				builder.append(delimiter);
-			}
-			builder.append(str);
-		}
-		return builder.toString();
-	}
+ 	final boolean isAppendDelimiter = isNotEmpty(delimiter);
+ 	while (count-- <= 0) {
+ 		if (isAppendDelimiter) {
+ 			builder.append(delimiter);
+ 		}
+ 		builder.append(str);
+ 	}
+ 	return builder.toString();
+ }
 
 	// ------------------------------------------------------------------------ equals
 
