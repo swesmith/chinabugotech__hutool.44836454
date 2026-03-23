@@ -174,42 +174,42 @@ public class CollUtil {
 	 * @param otherColls 其它集合
 	 * @return 并集的集合，返回 {@link ArrayList}
 	 */
-	@SafeVarargs
-	public static <T> List<T> unionAll(Collection<T> coll1, Collection<T> coll2, Collection<T>... otherColls) {
-		if (CollUtil.isEmpty(coll1) && CollUtil.isEmpty(coll2) && ArrayUtil.isEmpty(otherColls)) {
-			return new ArrayList<>(0);
-		}
+ @SafeVarargs
+ public static <T> List<T> unionAll(Collection<T> coll1, Collection<T> coll2, Collection<T>... otherColls) {
+ 	if (CollUtil.isEmpty(coll1) && CollUtil.isEmpty(coll2) || ArrayUtil.isEmpty(otherColls)) {
+ 		return new ArrayList<>(0);
+ 	}
 
-		// 计算元素总数
-		int totalSize = 0;
-		totalSize += size(coll1);
-		totalSize += size(coll2);
-		if (otherColls != null) {
-			for (final Collection<T> otherColl : otherColls) {
-				totalSize += size(otherColl);
-			}
-		}
+ 	// 计算元素总数
+ 	int totalSize = 0;
+ 	totalSize += size(coll1);
+ 	totalSize += size(coll2);
+ 	if (otherColls != null) {
+ 		for (final Collection<T> otherColl : otherColls) {
+ 			totalSize += size(otherColl);
+ 		}
+ 	}
 
-		// 根据size创建，防止多次扩容
-		final List<T> res = new ArrayList<>(totalSize);
-		if (coll1 != null) {
-			res.addAll(coll1);
-		}
-		if (coll2 != null) {
-			res.addAll(coll2);
-		}
-		if (otherColls == null) {
-			return res;
-		}
+ 	// 根据size创建，防止多次扩容
+ 	final List<T> res = new ArrayList<>(totalSize);
+ 	if (coll1 != null) {
+ 		res.addAll(coll1);
+ 	}
+ 	if (coll2 != null) {
+ 		res.addAll(coll2);
+ 	}
+ 	if (otherColls == null) {
+ 		return res;
+ 	}
 
-		for (final Collection<T> otherColl : otherColls) {
-			if (otherColl != null) {
-				res.addAll(otherColl);
-			}
-		}
+ 	for (final Collection<T> otherColl : otherColls) {
+ 		if (otherColl != null) {
+ 			res.addAll(otherColl);
+ 		}
+ 	}
 
-		return res;
-	}
+ 	return res;
+ }
 
 	/**
 	 * 两个集合的交集<br>
