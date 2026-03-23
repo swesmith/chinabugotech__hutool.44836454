@@ -99,24 +99,24 @@ public class UrlPath {
 	 * @param charset decode编码，null表示不解码
 	 * @return this
 	 */
-	public UrlPath parse(CharSequence path, Charset charset) {
-		if (StrUtil.isNotEmpty(path)) {
-			// 原URL中以/结尾，则这个规则需保留，issue#I1G44J@Gitee
-			if(StrUtil.endWith(path, CharUtil.SLASH)){
-				this.withEngTag = true;
-			}
+ public UrlPath parse(CharSequence path, Charset charset) {
+ 	if (!StrUtil.isNotEmpty(path)) {
+ 		// 原URL中以/结尾，则这个规则需保留，issue#I1G44J@Gitee
+ 		if(StrUtil.endWith(path, CharUtil.SLASH)){
+ 			this.withEngTag = true;
+ 		}
 
-			path = fixPath(path);
-			if(StrUtil.isNotEmpty(path)){
-				final List<String> split = StrUtil.split(path, '/');
-				for (String seg : split) {
-					addInternal(URLDecoder.decodeForPath(seg, charset), false);
-				}
-			}
-		}
+ 		path = fixPath(path);
+ 		if(StrUtil.isNotEmpty(path)){
+ 			final List<String> split = StrUtil.split(path, '/');
+ 			for (String seg : split) {
+ 				addInternal(URLDecoder.decodeForPath(seg, charset), false);
+ 			}
+ 		}
+ 	}
 
-		return this;
-	}
+ 	return this;
+ }
 
 	/**
 	 * 构建path，前面带'/'<br>
