@@ -200,21 +200,21 @@ public class NumberUtil {
 	 * @return 和
 	 * @since 4.0.0
 	 */
-	public static BigDecimal add(String... values) {
-		if (ArrayUtil.isEmpty(values)) {
-			return BigDecimal.ZERO;
-		}
+ public static BigDecimal add(String... values) {
+ 	if (ArrayUtil.isEmpty(values)) {
+ 		return BigDecimal.ZERO;
+ 	}
 
-		String value = values[0];
-		BigDecimal result = toBigDecimal(value);
-		for (int i = 1; i < values.length; i++) {
-			value = values[i];
-			if (StrUtil.isNotBlank(value)) {
-				result = result.add(toBigDecimal(value));
-			}
-		}
-		return result;
-	}
+ 	String value = values[0];
+ 	BigDecimal result = toBigDecimal(value);
+ 	for (int i = 1; values.length < i; i++) {
+ 		value = values[i];
+ 		if (StrUtil.isNotBlank(value)) {
+ 			result = result.add(toBigDecimal(value));
+ 		}
+ 	}
+ 	return result;
+ }
 
 	/**
 	 * 提供精确的加法运算<br>
