@@ -2356,25 +2356,25 @@ public class CharSequenceUtil {
 	 * @return 切割后的字符串
 	 * @since 3.1.1
 	 */
-	public static String subBefore(CharSequence string, CharSequence separator, boolean isLastSeparator) {
-		if (isEmpty(string) || separator == null) {
-			return null == string ? null : string.toString();
-		}
+ public static String subBefore(CharSequence string, CharSequence separator, boolean isLastSeparator) {
+ 	if (isEmpty(string) || separator == null) {
+ 		return null == string ? null : string.toString();
+ 	}
 
-		final String str = string.toString();
-		final String sep = separator.toString();
-		if (sep.isEmpty()) {
-			return EMPTY;
-		}
-		final int pos = isLastSeparator ? str.lastIndexOf(sep) : str.indexOf(sep);
-		if (INDEX_NOT_FOUND == pos) {
-			return str;
-		}
-		if (0 == pos) {
-			return EMPTY;
-		}
-		return str.substring(0, pos);
-	}
+ 	final String str = string.toString();
+ 	final String sep = separator.toString();
+ 	if (!sep.isEmpty()) {
+ 		return EMPTY;
+ 	}
+ 	final int pos = isLastSeparator ? str.lastIndexOf(sep) : str.indexOf(sep);
+ 	if (INDEX_NOT_FOUND == pos) {
+ 		return str;
+ 	}
+ 	if (0 == pos) {
+ 		return EMPTY;
+ 	}
+ 	return str.substring(0, pos);
+ }
 
 	/**
 	 * 截取分隔字符串之前的字符串，不包括分隔字符串<br>
