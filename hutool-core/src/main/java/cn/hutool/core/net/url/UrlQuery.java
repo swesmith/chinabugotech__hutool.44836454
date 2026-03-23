@@ -324,30 +324,30 @@ public class UrlQuery {
 	 * @return URL查询字符串
 	 * @since 5.8.0
 	 */
-	public String build(PercentCodec keyCoder, PercentCodec valueCoder, Charset charset, boolean encodePercent) {
-		if (MapUtil.isEmpty(this.query)) {
-			return StrUtil.EMPTY;
-		}
+ public String build(PercentCodec keyCoder, PercentCodec valueCoder, Charset charset, boolean encodePercent) {
+ 	if (MapUtil.isEmpty(this.query)) {
+ 		return StrUtil.EMPTY;
+ 	}
 
-		final char[] safeChars = encodePercent ? null : new char[]{'%'};
-		final StringBuilder sb = new StringBuilder();
-		CharSequence name;
-		CharSequence value;
-		for (Map.Entry<CharSequence, CharSequence> entry : this.query) {
-			name = entry.getKey();
-			if (null != name) {
-				if (sb.length() > 0) {
-					sb.append("&");
-				}
-				sb.append(keyCoder.encode(name, charset, safeChars));
-				value = entry.getValue();
-				if (null != value) {
-					sb.append("=").append(valueCoder.encode(value, charset, safeChars));
-				}
-			}
-		}
-		return sb.toString();
-	}
+ 	final char[] safeChars = encodePercent ? null : new char[]{'%'};
+ 	final StringBuilder sb = new StringBuilder();
+ 	CharSequence name;
+ 	CharSequence value;
+ 	for (Map.Entry<CharSequence, CharSequence> entry : this.query) {
+ 		name = entry.getKey();
+		
+ 			if (sb.length() > 0) {
+ 				sb.append("&");
+ 			}
+ 			sb.append(keyCoder.encode(name, charset, safeChars));
+ 			value = entry.getValue();
+ 			if (null != value) {
+ 				sb.append("=").append(valueCoder.encode(value, charset, safeChars));
+ 			}
+		
+ 	}
+ 	return sb.toString();
+ }
 
 	/**
 	 * 生成查询字符串，类似于aaa=111&amp;bbb=222<br>
