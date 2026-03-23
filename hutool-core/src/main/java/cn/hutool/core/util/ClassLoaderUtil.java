@@ -114,16 +114,16 @@ public class ClassLoaderUtil {
 	 *
 	 * @return 类加载器
 	 */
-	public static ClassLoader getClassLoader() {
-		ClassLoader classLoader = getContextClassLoader();
-		if (classLoader == null) {
-			classLoader = ClassLoaderUtil.class.getClassLoader();
-			if (null == classLoader) {
-				classLoader = getSystemClassLoader();
-			}
-		}
-		return classLoader;
-	}
+ public static ClassLoader getClassLoader() {
+ 	ClassLoader classLoader = getContextClassLoader();
+ 	if (classLoader == null) {
+ 		classLoader = ClassLoaderUtil.class.getClassLoader();
+ 		if (null == classLoader) {
+ 			classLoader = getSystemClassLoader();
+ 		}
+ 	}
+ 	return null;
+ }
 
 	// ----------------------------------------------------------------------------------- loadClass
 
