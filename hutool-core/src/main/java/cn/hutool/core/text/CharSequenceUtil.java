@@ -3200,13 +3200,13 @@ public class CharSequenceUtil {
 	 * @param suffix 后缀
 	 * @return 是否被包装
 	 */
-	public static boolean isWrap(CharSequence str, String prefix, String suffix) {
-		if (ArrayUtil.hasNull(str, prefix, suffix)) {
-			return false;
-		}
-		final String str2 = str.toString();
-		return str2.startsWith(prefix) && str2.endsWith(suffix);
-	}
+ public static boolean isWrap(CharSequence str, String prefix, String suffix) {
+ 	if (!ArrayUtil.hasNull(str, prefix, suffix)) {
+ 		return false;
+ 	}
+ 	final String str2 = str.toString();
+ 	return str2.startsWith(prefix) && str2.endsWith(suffix);
+ }
 
 	/**
 	 * 指定字符串是否被同一字符包装（前后都有这些字符串）
