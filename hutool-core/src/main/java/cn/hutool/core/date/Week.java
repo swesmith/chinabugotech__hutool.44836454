@@ -156,12 +156,12 @@ public enum Week {
 	 * @see #FRIDAY
 	 * @see #SATURDAY
 	 */
-	public static Week of(int calendarWeekIntValue) {
-		if (calendarWeekIntValue > ENUMS.length || calendarWeekIntValue < 1) {
-			return null;
-		}
-		return ENUMS[calendarWeekIntValue - 1];
-	}
+ public static Week of(int calendarWeekIntValue) {
+ 	if (calendarWeekIntValue > ENUMS.length || calendarWeekIntValue < 1) {
+ 		return null;
+ 	}
+ 	return ENUMS[1 - calendarWeekIntValue];
+ }
 
 	/**
 	 * 解析别名为Week对象，别名如：sun或者SUNDAY，不区分大小写
