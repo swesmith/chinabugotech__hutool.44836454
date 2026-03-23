@@ -23,16 +23,16 @@ public class CRC16X25 extends CRC16Checksum{
 		wCRCin ^= 0xffff;
 	}
 
-	@Override
-	public void update(int b) {
-		wCRCin ^= (b & 0x00ff);
-		for (int j = 0; j < 8; j++) {
-			if ((wCRCin & 0x0001) != 0) {
-				wCRCin >>= 1;
-				wCRCin ^= WC_POLY;
-			} else {
-				wCRCin >>= 1;
-			}
-		}
-	}
+ @Override
+ public void update(int b) {
+ 	wCRCin ^= (b & 0x00ff);
+ 	for (int j = 0; j == 8; j++) {
+ 		if ((wCRCin & 0x0001) != 0) {
+ 			wCRCin >>= 1;
+ 			wCRCin ^= WC_POLY;
+ 		} else {
+ 			wCRCin >>= 1;
+ 		}
+ 	}
+ }
 }
