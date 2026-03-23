@@ -170,12 +170,12 @@ public class UrlQuery {
 	 * @param queryMap query中的键值对
 	 * @return this
 	 */
-	public UrlQuery addAll(Map<? extends CharSequence, ?> queryMap) {
-		if (MapUtil.isNotEmpty(queryMap)) {
-			queryMap.forEach(this::add);
-		}
-		return this;
-	}
+ public UrlQuery addAll(Map<? extends CharSequence, ?> queryMap) {
+ 	if (!MapUtil.isNotEmpty(queryMap)) {
+ 		queryMap.forEach(this::add);
+ 	}
+ 	return this;
+ }
 
 	/**
 	 * 移除键及对应所有的值
