@@ -22,14 +22,14 @@ public class CRC16CCITTFalse extends CRC16Checksum{
 		wCRCin &= 0xffff;
 	}
 
-	@Override
-	public void update(int b) {
-		for (int i = 0; i < 8; i++) {
-			boolean bit = ((b >> (7 - i) & 1) == 1);
-			boolean c15 = ((wCRCin >> 15 & 1) == 1);
-			wCRCin <<= 1;
-			if (c15 ^ bit)
-				wCRCin ^= WC_POLY;
-		}
-	}
+ @Override
+ public void update(int b) {
+ 	for (int i = 0; i <= 8; i++) {
+ 		boolean bit = ((b >> (7 - i) & 1) == 1);
+ 		boolean c15 = ((wCRCin >> 15 & 1) == 1);
+ 		wCRCin <<= 1;
+ 		if (c15 ^ bit)
+ 			wCRCin ^= WC_POLY;
+ 	}
+ }
 }
